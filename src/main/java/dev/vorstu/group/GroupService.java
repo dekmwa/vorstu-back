@@ -1,13 +1,20 @@
 package dev.vorstu.group;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class GroupService {
 
     private final GroupRepository repo;
+
+    private static final Set<String> ALLOWED_SORT = Set.of("id", "name");
 
     public GroupService(GroupRepository repo) {
         this.repo = repo;
@@ -15,6 +22,20 @@ public class GroupService {
 
     public List<Group> getAll() {
         return repo.findAll();
+    }
+
+    public Page<Group> getAllFiltered(String filter,
+                                      String sortCol,
+                                      String sortDir,
+                                      int pageNumber,
+                                      int pageSize) {
+        if (!ALLOWED_SORT.contains(sortCol)) sortCol = "id";
+        Sort sort = sortDir.equalsIgnoreCase("desc")
+                ? Sort.by(sortCol).descending()
+                : Sort.by(sortCol).ascending();
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sort);
+        String f = filter == null ? "" : filter;
+        return repo.findAllFiltered(f, pageable);
     }
 
     public Group getById(Long id) {

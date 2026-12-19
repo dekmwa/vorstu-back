@@ -1,6 +1,7 @@
 package dev.vorstu.professor;
 
 import dev.vorstu.dto.ProfessorDto;
+import org.springframework.data.domain.Page;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,8 +19,12 @@ public class ProfessorController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
-    public List<Professor> getAll() {
-        return service.getAll();
+    public Page<Professor> list(@RequestParam(defaultValue = "") String filter,
+                                @RequestParam(defaultValue = "id") String sortCol,
+                                @RequestParam(defaultValue = "asc") String sortDir,
+                                @RequestParam(defaultValue = "0") int pageNumber,
+                                @RequestParam(defaultValue = "10") int pageSize) {
+        return service.getAllFiltered(filter, sortCol, sortDir, pageNumber, pageSize);
     }
 
     @PreAuthorize("hasRole('ADMIN')")

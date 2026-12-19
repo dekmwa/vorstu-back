@@ -1,6 +1,7 @@
 package dev.vorstu.group;
 
 import dev.vorstu.dto.GroupDto;
+import org.springframework.data.domain.Page;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,8 +18,12 @@ public class GroupController {
     }
 
     @GetMapping
-    public List<Group> getAll() {
-        return service.getAll();
+    public Page<Group> list(@RequestParam(defaultValue = "") String filter,
+                            @RequestParam(defaultValue = "id") String sortCol,
+                            @RequestParam(defaultValue = "asc") String sortDir,
+                            @RequestParam(defaultValue = "0") int pageNumber,
+                            @RequestParam(defaultValue = "10") int pageSize) {
+        return service.getAllFiltered(filter, sortCol, sortDir, pageNumber, pageSize);
     }
 
     @GetMapping("/{id}")
