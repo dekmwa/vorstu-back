@@ -52,7 +52,7 @@ public class AuthController {
         AppUser u = createUser(dto, Role.ROLE_STUDENT);
         Group g = groupRepo.findById(dto.getGroupId())
                 .orElseThrow(() -> new IllegalArgumentException("Группа не найдена"));
-        studentRepo.save(new Student(dto.getFio(), g, dto.getPhone(), u));
+        Student savedStudent = studentRepo.save(new Student(dto.getFio(), g, dto.getPhone(), u));
         return new JwtAuthenticationResponse(jwtService.generateToken(u));
     }
 
@@ -64,7 +64,7 @@ public class AuthController {
         p.setFio(dto.getFio());
         p.setPhone(dto.getPhone());
         p.setUser(u);
-        professorRepo.save(p);
+        Professor savedProfessor = professorRepo.save(p);
         return new JwtAuthenticationResponse(jwtService.generateToken(u));
     }
 
@@ -99,6 +99,7 @@ public class AuthController {
                 new UsernamePasswordAuthenticationToken(req.getUsername(), req.getPassword())
         );
         AppUser u = userRepo.findByUsername(req.getUsername()).orElseThrow();
+
         return new JwtAuthenticationResponse(jwtService.generateToken(u));
     }
 

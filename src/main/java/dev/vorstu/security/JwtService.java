@@ -6,9 +6,13 @@ import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
+import dev.vorstu.repositories.StudentRepositoryV2;
+import dev.vorstu.student.Student;
+import dev.vorstu.user.AppUser;
+import dev.vorstu.user.AppUserRepository;
+import dev.vorstu.user.Role;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.stereotype.Service;
 
@@ -21,36 +25,49 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.time.Instant;
 import java.util.Base64;
-import java.util.stream.Collectors;
 
 @Service
 public class JwtService {
 
     private final JwtEncoder encoder;
+    private final StudentRepositoryV2 studentRepositoryV2;
 
     public JwtService(@Value("${jwt.public-key-location}") Resource publicKeyResource,
-                      @Value("${jwt.private-key-location}") Resource privateKeyResource) throws Exception {
+                      @Value("${jwt.private-key-location}") Resource privateKeyResource,
+                      AppUserRepository repo,
+                      StudentRepositoryV2 studentRepositoryV2) throws Exception {
         RSAPublicKey publicKey = readPublicKey(publicKeyResource);
         RSAPrivateKey privateKey = readPrivateKey(privateKeyResource);
 
         JWK jwk = new RSAKey.Builder(publicKey).privateKey(privateKey).build();
         JWKSource<SecurityContext> jwks = new ImmutableJWKSet<>(new JWKSet(jwk));
         this.encoder = new NimbusJwtEncoder(jwks);
+
+        this.studentRepositoryV2 = studentRepositoryV2;
     }
 
-    public String generateToken(UserDetails user) {
+    private JwtClaimsSet appendStudentClaims(AppUser user, JwtClaimsSet baseClaims) {
+        Student student = studentRepositoryV2.getByUser(user);
+        return JwtClaimsSet.from(baseClaims)
+                .claim("group_id", student.getGroup().getId())
+                .build();
+    }
+
+    public String generateToken(AppUser user) {
         Instant now = Instant.now();
-        String scope = user.getAuthorities().stream()
-                .map(a -> a.getAuthority())
-                .collect(Collectors.joining(" "));
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("self")
                 .issuedAt(now)
                 .expiresAt(now.plusSeconds(3600))    // 1 час
                 .subject(user.getUsername())
-                .claim("scope", scope)
+                .claim("scope", user.getRole().name())
+                .claim("user_id", user.getId())
                 .build();
+
+        if (user.getRole() == Role.ROLE_STUDENT) {
+            claims = appendStudentClaims(user, claims);
+        }
 
         return encoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
     }
