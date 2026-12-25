@@ -13,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -42,9 +43,50 @@ public class StudentServiceV2 {
 
         String f = filter == null ? "" : filter;
 
-        return studentRepository.getGroupmates(filter,
+        return studentRepository.getGroupmates(f,
                                                 jwt.getClaim("group_id"),
                                                 pageable);
+    }
+
+    public Page<Student> getByProfessorGroups(Jwt jwt,
+                                       String filter,
+                                       String sortCol,
+                                       String sortDir,
+                                       int pageNumber,
+                                       int pageSize) {
+        if (!ALLOWED_SORT.contains(sortCol))
+            sortCol = "id";
+        Sort sort = sortDir.equalsIgnoreCase("desc")
+                ? Sort.by(sortCol).descending()
+                : Sort.by(sortCol).ascending();
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sort);
+
+        String f = filter == null ? "" : filter;
+
+        List<Long> ids = jwt.getClaimAsStringList("professor_group_ids")
+                .stream().map(Long::valueOf).toList();
+
+        return studentRepository.findByGroupsFiltered(ids, f, pageable);
+    }
+
+    public Page<Student> getStudents(Jwt jwt,
+                                       String filter,
+                                       String sortCol,
+                                       String sortDir,
+                                       int pageNumber,
+                                       int pageSize) {
+
+        if (!ALLOWED_SORT.contains(sortCol))
+            sortCol = "id";
+        Sort sort = sortDir.equalsIgnoreCase("desc")
+                ? Sort.by(sortCol).descending()
+                : Sort.by(sortCol).ascending();
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sort);
+
+        String f = filter == null ? "" : filter;
+
+        return studentRepository.getStudents(f,
+                                            pageable);
     }
 
     public Student getById(Long id) {

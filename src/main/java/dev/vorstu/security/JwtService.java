@@ -6,6 +6,9 @@ import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
+
+import dev.vorstu.professor.Professor;
+import dev.vorstu.repositories.ProfessorRepositoryV2;
 import dev.vorstu.repositories.StudentRepositoryV2;
 import dev.vorstu.student.Student;
 import dev.vorstu.user.AppUser;
@@ -31,11 +34,13 @@ public class JwtService {
 
     private final JwtEncoder encoder;
     private final StudentRepositoryV2 studentRepositoryV2;
+    private final ProfessorRepositoryV2 professorRepositoryV2;
 
     public JwtService(@Value("${jwt.public-key-location}") Resource publicKeyResource,
-                      @Value("${jwt.private-key-location}") Resource privateKeyResource,
-                      AppUserRepository repo,
-                      StudentRepositoryV2 studentRepositoryV2) throws Exception {
+                    @Value("${jwt.private-key-location}") Resource privateKeyResource,
+                    AppUserRepository repo,
+                    StudentRepositoryV2 studentRepositoryV2,
+                    ProfessorRepositoryV2 professorRepositoryV2) throws Exception {
         RSAPublicKey publicKey = readPublicKey(publicKeyResource);
         RSAPrivateKey privateKey = readPrivateKey(privateKeyResource);
 
@@ -44,12 +49,22 @@ public class JwtService {
         this.encoder = new NimbusJwtEncoder(jwks);
 
         this.studentRepositoryV2 = studentRepositoryV2;
+        this.professorRepositoryV2 = professorRepositoryV2;
     }
 
     private JwtClaimsSet appendStudentClaims(AppUser user, JwtClaimsSet baseClaims) {
         Student student = studentRepositoryV2.getByUser(user);
         return JwtClaimsSet.from(baseClaims)
                 .claim("group_id", student.getGroup().getId())
+                .build();
+    }
+
+    private JwtClaimsSet appendProfessorClaims(AppUser user, JwtClaimsSet baseClaims) {
+        Professor professor = professorRepositoryV2.getByUser(user);
+        return JwtClaimsSet.from(baseClaims)
+                .claim("professor_id", professor.getId())
+                .claim("professor_group_ids", 
+                        professorRepositoryV2.findGroupIdsByProfessorId(professor.getId()))
                 .build();
     }
 
@@ -67,6 +82,8 @@ public class JwtService {
 
         if (user.getRole() == Role.ROLE_STUDENT) {
             claims = appendStudentClaims(user, claims);
+        } else if (user.getRole() == Role.ROLE_PROFESSOR) {
+            claims = appendProfessorClaims(user, claims);
         }
 
         return encoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();

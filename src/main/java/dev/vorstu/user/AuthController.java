@@ -4,10 +4,10 @@ import dev.vorstu.dto.*;
 import dev.vorstu.group.Group;
 import dev.vorstu.group.GroupRepository;
 import dev.vorstu.professor.Professor;
-import dev.vorstu.professor.ProfessorRepository;
+import dev.vorstu.repositories.ProfessorRepositoryV2;
+import dev.vorstu.repositories.StudentRepositoryV2;
 import dev.vorstu.security.JwtService;
 import dev.vorstu.student.Student;
-import dev.vorstu.student.StudentRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -21,16 +21,16 @@ public class AuthController {
 
     private final AppUserRepository userRepo;
     private final GroupRepository groupRepo;
-    private final StudentRepository studentRepo;
-    private final ProfessorRepository professorRepo;
+    private final StudentRepositoryV2 studentRepo;
+    private final ProfessorRepositoryV2 professorRepo;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
 
     public AuthController(AppUserRepository userRepo,
                           GroupRepository groupRepo,
-                          StudentRepository studentRepo,
-                          ProfessorRepository professorRepo,
+                          StudentRepositoryV2 studentRepo,
+                          ProfessorRepositoryV2 professorRepo,
                           JwtService jwtService,
                           PasswordEncoder passwordEncoder,
                           AuthenticationManager authenticationManager) {

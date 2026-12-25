@@ -6,9 +6,9 @@ import dev.vorstu.dto.UserDto;
 import dev.vorstu.group.Group;
 import dev.vorstu.group.GroupRepository;
 import dev.vorstu.professor.Professor;
-import dev.vorstu.professor.ProfessorRepository;
+import dev.vorstu.repositories.ProfessorRepositoryV2;
+import dev.vorstu.repositories.StudentRepositoryV2;
 import dev.vorstu.student.Student;
-import dev.vorstu.student.StudentRepository;
 import dev.vorstu.user.AppUser;
 import dev.vorstu.user.AppUserRepository;
 import dev.vorstu.user.Role;
@@ -23,14 +23,14 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
     private final AppUserRepository userRepo;
-    private final StudentRepository studentRepo;
-    private final ProfessorRepository professorRepo;
+    private final StudentRepositoryV2 studentRepo;
+    private final ProfessorRepositoryV2 professorRepo;
     private final GroupRepository groupRepo;
     private final PasswordEncoder passwordEncoder;
 
     public AdminController(AppUserRepository userRepo,
-                           StudentRepository studentRepo,
-                           ProfessorRepository professorRepo,
+                           StudentRepositoryV2 studentRepo,
+                           ProfessorRepositoryV2 professorRepo,
                            GroupRepository groupRepo,
                            PasswordEncoder passwordEncoder) {
         this.userRepo = userRepo;
@@ -40,7 +40,7 @@ public class AdminController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    @PostMapping("/students")
+    // @PostMapping("/students")
     @Transactional
     public Student createStudent(@RequestBody StudentDto dto) {
         if (dto.getGroupId() == null) {
@@ -52,7 +52,7 @@ public class AdminController {
         return studentRepo.save(new Student(dto.getFio(), g, dto.getPhone(), u));
     }
 
-    @PostMapping("/professors")
+    // @PostMapping("/professors")
     @Transactional
     public Professor createProfessor(@RequestBody ProfessorDto dto) {
         AppUser u = createUser(dto, Role.ROLE_PROFESSOR);

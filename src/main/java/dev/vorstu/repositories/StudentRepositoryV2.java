@@ -2,6 +2,9 @@ package dev.vorstu.repositories;
 
 import dev.vorstu.student.Student;
 import dev.vorstu.user.AppUser;
+
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -21,10 +24,32 @@ public interface StudentRepositoryV2 extends JpaRepository<Student, Long> {
                                 @Param("groupId") Long groupId,
                                 Pageable pageable);
 
+    @Query("""
+            SELECT s FROM Student s
+              WHERE (:filter = ''
+                   OR LOWER(s.fio) LIKE LOWER(CONCAT('%', :filter, '%'))
+                   OR LOWER(s.phone) LIKE LOWER(CONCAT('%', :filter, '%'))
+                   OR CAST(s.id AS string) LIKE CONCAT('%', :filter, '%'))
+            """)
+    Page<Student> getStudents(@Param("filter") String filter,
+                            Pageable pageable);
+
     @Query("SELECT s.group FROM Student s WHERE s.id = :student_id")
     Long getGroupIdByStudentId(@Param("student_id") Long studentId);
 
     Student findByUserUsername(String username);
 
     Student getByUser(AppUser user);
+
+    @Query("""
+        SELECT s FROM Student s
+        WHERE s.group.id IN :groupIds
+          AND (:filter = ''
+               OR LOWER(s.fio) LIKE LOWER(CONCAT('%', :filter, '%'))
+               OR LOWER(s.phone) LIKE LOWER(CONCAT('%', :filter, '%'))
+               OR CAST(s.id AS string) LIKE CONCAT('%', :filter, '%'))
+        """)
+    Page<Student> findByGroupsFiltered(@Param("groupIds") List<Long> groupIds,
+        @Param("filter") String filter,
+        Pageable pageable);
 }

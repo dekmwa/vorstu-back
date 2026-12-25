@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -57,8 +58,14 @@ public class SecurityConfig {
                         .requestMatchers("/auth/sign-up/**", "/auth/sign-in").permitAll()
                         .requestMatchers("/auth/me").authenticated()
 
-                        .requestMatchers("/students/groupmates").hasRole("STUDENT")
-//                        .requestMatchers("/students/test").permitAll()
+                        .requestMatchers("/students/by-student-group").hasRole("STUDENT")
+                        .requestMatchers("/students/by-professor-groups").hasRole("PROFESSOR")
+                        .requestMatchers("/students/all").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/students/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/students/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/students/{id}").hasRole("ADMIN")
+
+                        .requestMatchers("/professors/**").hasRole("ADMIN")
 
                         .requestMatchers(
                                 "/swagger-ui.html", "/swagger-ui/**",
