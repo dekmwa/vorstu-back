@@ -1,4 +1,4 @@
-package dev.vorstu.professor;
+package dev.vorstu.controllers;
 
 import java.util.List;
 
@@ -9,10 +9,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import dev.vorstu.entity.GroupProfessor;
+import dev.vorstu.services.GroupProfessorService;
+
 @RestController
 @RequestMapping("/group-professor")
 public class GroupProfessorController {
-    GroupProfessorService groupProfessorService;
+    private final GroupProfessorService groupProfessorService;
 
     public GroupProfessorController(GroupProfessorService groupProfessorService) {
         this.groupProfessorService = groupProfessorService;

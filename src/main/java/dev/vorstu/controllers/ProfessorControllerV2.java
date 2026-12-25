@@ -1,14 +1,12 @@
 package dev.vorstu.controllers;
 
 import dev.vorstu.dto.ProfessorDto;
-import dev.vorstu.professor.GroupProfessor;
-import dev.vorstu.professor.Professor;
+import dev.vorstu.entity.Professor;
 import dev.vorstu.services.ProfessorServiceV2;
 
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/professors")

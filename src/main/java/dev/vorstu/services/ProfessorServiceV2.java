@@ -1,10 +1,10 @@
 package dev.vorstu.services;
 
-import dev.vorstu.group.Group;
-import dev.vorstu.group.GroupRepository;
-import dev.vorstu.professor.GroupProfessor;
-import dev.vorstu.professor.GroupProfessorRepository;
-import dev.vorstu.professor.Professor;
+import dev.vorstu.entity.Group;
+import dev.vorstu.entity.GroupProfessor;
+import dev.vorstu.entity.Professor;
+import dev.vorstu.repositories.GroupProfessorRepository;
+import dev.vorstu.repositories.GroupRepository;
 import dev.vorstu.repositories.ProfessorRepositoryV2;
 
 import org.springframework.data.domain.Page;

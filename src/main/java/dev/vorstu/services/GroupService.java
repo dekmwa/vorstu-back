@@ -1,10 +1,13 @@
-package dev.vorstu.group;
+package dev.vorstu.services;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import dev.vorstu.entity.Group;
+import dev.vorstu.repositories.GroupRepository;
 
 import java.util.List;
 import java.util.Set;

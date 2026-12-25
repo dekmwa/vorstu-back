@@ -1,8 +1,8 @@
 package dev.vorstu.controllers;
 
 import dev.vorstu.dto.StudentDto;
+import dev.vorstu.entity.Student;
 import dev.vorstu.services.StudentServiceV2;
-import dev.vorstu.student.Student;
 
 import java.util.Objects;
 

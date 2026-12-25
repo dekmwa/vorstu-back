@@ -1,10 +1,11 @@
 package dev.vorstu.services;
 
 import dev.vorstu.dto.StudentDto;
-import dev.vorstu.group.Group;
-import dev.vorstu.group.GroupRepository;
+import dev.vorstu.entity.Group;
+import dev.vorstu.entity.Student;
+import dev.vorstu.repositories.GroupRepository;
 import dev.vorstu.repositories.StudentRepositoryV2;
-import dev.vorstu.student.Student;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

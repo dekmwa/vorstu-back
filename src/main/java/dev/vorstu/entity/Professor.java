@@ -1,6 +1,5 @@
-package dev.vorstu.professor;
+package dev.vorstu.entity;
 
-import dev.vorstu.user.AppUser;
 import jakarta.persistence.*;
 
 @Entity

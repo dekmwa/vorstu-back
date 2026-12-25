@@ -1,6 +1,8 @@
-package dev.vorstu.user;
+package dev.vorstu.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import dev.vorstu.entity.AppUser;
 
 import java.util.Optional;
 

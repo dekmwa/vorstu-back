@@ -1,4 +1,4 @@
-package dev.vorstu.group;
+package dev.vorstu.entity;
 
 import jakarta.persistence.*;
 

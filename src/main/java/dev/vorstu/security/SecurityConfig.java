@@ -1,6 +1,5 @@
 package dev.vorstu.security;
 
-import dev.vorstu.user.AppUserDetailsService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,6 +22,8 @@ import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthen
 import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
+
+import dev.vorstu.services.AppUserDetailsService;
 
 import java.security.interfaces.RSAPublicKey;
 import java.util.List;
@@ -60,6 +61,7 @@ public class SecurityConfig {
 
 
                         .requestMatchers("/students/by-student-group").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.PUT, "/students/yourself/**").hasRole("STUDENT")
 
                         .requestMatchers("/students/by-professor-groups").hasRole("PROFESSOR")
                         .requestMatchers(HttpMethod.GET, "/students/in-professor-groups/{id}").hasRole("PROFESSOR")

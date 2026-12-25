@@ -1,6 +1,8 @@
-package dev.vorstu.professor;
+package dev.vorstu.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import dev.vorstu.entity.GroupProfessor;
 
 import java.util.List;
 

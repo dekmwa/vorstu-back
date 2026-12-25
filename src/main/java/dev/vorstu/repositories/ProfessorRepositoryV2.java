@@ -6,9 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import dev.vorstu.professor.Professor;
-import dev.vorstu.student.Student;
-import dev.vorstu.user.AppUser;
+import dev.vorstu.entity.AppUser;
+import dev.vorstu.entity.Professor;
 
 import java.util.List;
 

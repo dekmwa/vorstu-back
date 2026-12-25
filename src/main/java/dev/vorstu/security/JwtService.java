@@ -7,12 +7,12 @@ import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
 
-import dev.vorstu.professor.Professor;
+import dev.vorstu.entity.AppUser;
+import dev.vorstu.entity.Professor;
+import dev.vorstu.entity.Student;
+import dev.vorstu.repositories.AppUserRepository;
 import dev.vorstu.repositories.ProfessorRepositoryV2;
 import dev.vorstu.repositories.StudentRepositoryV2;
-import dev.vorstu.student.Student;
-import dev.vorstu.user.AppUser;
-import dev.vorstu.user.AppUserRepository;
 import dev.vorstu.user.Role;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;

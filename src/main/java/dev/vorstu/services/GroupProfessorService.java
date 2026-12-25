@@ -1,10 +1,14 @@
-package dev.vorstu.professor;
+package dev.vorstu.services;
 
-import dev.vorstu.group.Group;
-import dev.vorstu.group.GroupRepository;
+import dev.vorstu.entity.Group;
+import dev.vorstu.entity.GroupProfessor;
+import dev.vorstu.entity.Professor;
+import dev.vorstu.repositories.GroupProfessorRepository;
+import dev.vorstu.repositories.GroupRepository;
 import dev.vorstu.repositories.ProfessorRepositoryV2;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -23,6 +27,7 @@ public class GroupProfessorService {
         this.groupRepo = groupRepo;
     }
 
+    @Transactional
     public GroupProfessor assignToGroup(Long professorId, Long groupId) {
         Professor p = professorRepo.findById(professorId)
                 .orElseThrow(() -> new IllegalArgumentException("Преподаватель не найден: " + professorId));
@@ -35,6 +40,7 @@ public class GroupProfessorService {
         return gpRepo.save(new GroupProfessor(g, p));
     }
 
+    @Transactional
     public void unassignFromGroup(Long professorId, Long groupId) {
         if (!gpRepo.existsByGroupIdAndProfessorId(groupId, professorId)) {
             throw new IllegalArgumentException("Преподаватель не назначен на эту группу");

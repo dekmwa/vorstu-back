@@ -1,6 +1,5 @@
-package dev.vorstu.professor;
+package dev.vorstu.entity;
 
-import dev.vorstu.group.Group;
 import jakarta.persistence.*;
 
 @Entity

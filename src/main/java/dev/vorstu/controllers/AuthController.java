@@ -1,13 +1,17 @@
-package dev.vorstu.user;
+package dev.vorstu.controllers;
 
 import dev.vorstu.dto.*;
-import dev.vorstu.group.Group;
-import dev.vorstu.group.GroupRepository;
-import dev.vorstu.professor.Professor;
+import dev.vorstu.entity.AppUser;
+import dev.vorstu.entity.Group;
+import dev.vorstu.entity.Professor;
+import dev.vorstu.entity.Student;
+import dev.vorstu.repositories.AppUserRepository;
+import dev.vorstu.repositories.GroupRepository;
 import dev.vorstu.repositories.ProfessorRepositoryV2;
 import dev.vorstu.repositories.StudentRepositoryV2;
 import dev.vorstu.security.JwtService;
-import dev.vorstu.student.Student;
+import dev.vorstu.user.Role;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;

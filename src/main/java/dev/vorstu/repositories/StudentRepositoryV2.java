@@ -1,7 +1,7 @@
 package dev.vorstu.repositories;
 
-import dev.vorstu.student.Student;
-import dev.vorstu.user.AppUser;
+import dev.vorstu.entity.AppUser;
+import dev.vorstu.entity.Student;
 
 import java.util.List;
 import java.util.Optional;

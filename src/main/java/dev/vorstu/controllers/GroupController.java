@@ -1,11 +1,12 @@
-package dev.vorstu.group;
+package dev.vorstu.controllers;
 
 import dev.vorstu.dto.GroupDto;
+import dev.vorstu.entity.Group;
+import dev.vorstu.services.GroupService;
+
 import org.springframework.data.domain.Page;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/groups")

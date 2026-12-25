@@ -1,6 +1,8 @@
-package dev.vorstu.user;
+package dev.vorstu.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import dev.vorstu.user.Role;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
