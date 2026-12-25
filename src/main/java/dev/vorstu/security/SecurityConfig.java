@@ -58,14 +58,26 @@ public class SecurityConfig {
                         .requestMatchers("/auth/sign-up/**", "/auth/sign-in").permitAll()
                         .requestMatchers("/auth/me").authenticated()
 
+
                         .requestMatchers("/students/by-student-group").hasRole("STUDENT")
+
                         .requestMatchers("/students/by-professor-groups").hasRole("PROFESSOR")
+                        .requestMatchers(HttpMethod.GET, "/students/in-professor-groups/{id}").hasRole("PROFESSOR")
+
                         .requestMatchers("/students/all").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/students/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/students/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/students/{id}").hasRole("ADMIN")
 
+
                         .requestMatchers("/professors/**").hasRole("ADMIN")
+
+
+                        .requestMatchers("/groups/**").hasRole("ADMIN")
+
+
+                        .requestMatchers("/group-professor/**").hasRole("ADMIN")
+
 
                         .requestMatchers(
                                 "/swagger-ui.html", "/swagger-ui/**",

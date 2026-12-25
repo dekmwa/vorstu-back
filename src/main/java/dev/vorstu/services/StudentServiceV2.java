@@ -23,19 +23,20 @@ public class StudentServiceV2 {
     private final GroupRepository groupRepository;
 
     public StudentServiceV2(StudentRepositoryV2 studentRepository,
-                            GroupRepository groupRepository) {
+            GroupRepository groupRepository) {
         this.studentRepository = studentRepository;
         this.groupRepository = groupRepository;
     }
 
     public Page<Student> getGroupmates(Jwt jwt,
-                                       String filter,
-                                       String sortCol,
-                                       String sortDir,
-                                       int pageNumber,
-                                       int pageSize) {
+            String filter,
+            String sortCol,
+            String sortDir,
+            int pageNumber,
+            int pageSize) {
 
-        if (!ALLOWED_SORT.contains(sortCol)) sortCol = "id";
+        if (!ALLOWED_SORT.contains(sortCol))
+            sortCol = "id";
         Sort sort = sortDir.equalsIgnoreCase("desc")
                 ? Sort.by(sortCol).descending()
                 : Sort.by(sortCol).ascending();
@@ -44,16 +45,16 @@ public class StudentServiceV2 {
         String f = filter == null ? "" : filter;
 
         return studentRepository.getGroupmates(f,
-                                                jwt.getClaim("group_id"),
-                                                pageable);
+                jwt.getClaim("group_id"),
+                pageable);
     }
 
     public Page<Student> getByProfessorGroups(Jwt jwt,
-                                       String filter,
-                                       String sortCol,
-                                       String sortDir,
-                                       int pageNumber,
-                                       int pageSize) {
+            String filter,
+            String sortCol,
+            String sortDir,
+            int pageNumber,
+            int pageSize) {
         if (!ALLOWED_SORT.contains(sortCol))
             sortCol = "id";
         Sort sort = sortDir.equalsIgnoreCase("desc")
@@ -70,11 +71,11 @@ public class StudentServiceV2 {
     }
 
     public Page<Student> getStudents(Jwt jwt,
-                                       String filter,
-                                       String sortCol,
-                                       String sortDir,
-                                       int pageNumber,
-                                       int pageSize) {
+            String filter,
+            String sortCol,
+            String sortDir,
+            int pageNumber,
+            int pageSize) {
 
         if (!ALLOWED_SORT.contains(sortCol))
             sortCol = "id";
@@ -86,7 +87,7 @@ public class StudentServiceV2 {
         String f = filter == null ? "" : filter;
 
         return studentRepository.getStudents(f,
-                                            pageable);
+                pageable);
     }
 
     public Student getById(Long id) {
@@ -94,13 +95,19 @@ public class StudentServiceV2 {
                 .orElseThrow(() -> new IllegalArgumentException("Студент не найден: " + id));
     }
 
+    public Student getByIdInProfessorGroups(Jwt jwt, Long studentId) {
+        List<Long> ids = jwt.getClaimAsStringList("professor_group_ids")
+                .stream().map(Long::valueOf).toList();
+        return studentRepository.findByStudentIdInProfessorGroups(studentId, ids)
+                .orElseThrow(() -> new IllegalArgumentException("Студент не найден: " + studentId));
+    }
+
     public Student update(Long id, StudentDto req) {
         Student student = getById(id);
         student.setFio(req.getFio());
         student.setPhone(req.getPhone());
         Group group = groupRepository.findById(req.getGroupId()).orElseThrow(
-                () -> new IllegalArgumentException("Группа не найдена: "+req.getGroupId())
-        );
+                () -> new IllegalArgumentException("Группа не найдена: " + req.getGroupId()));
         student.setGroup(group);
         return studentRepository.save(student);
     }

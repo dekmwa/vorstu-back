@@ -55,6 +55,7 @@ public class JwtService {
     private JwtClaimsSet appendStudentClaims(AppUser user, JwtClaimsSet baseClaims) {
         Student student = studentRepositoryV2.getByUser(user);
         return JwtClaimsSet.from(baseClaims)
+                .claim("student_id", student.getId())
                 .claim("group_id", student.getGroup().getId())
                 .build();
     }

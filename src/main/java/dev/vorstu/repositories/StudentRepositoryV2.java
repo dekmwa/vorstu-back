@@ -4,6 +4,7 @@ import dev.vorstu.student.Student;
 import dev.vorstu.user.AppUser;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -52,4 +53,12 @@ public interface StudentRepositoryV2 extends JpaRepository<Student, Long> {
     Page<Student> findByGroupsFiltered(@Param("groupIds") List<Long> groupIds,
         @Param("filter") String filter,
         Pageable pageable);
+
+    @Query("""
+        SELECT s FROM Student s
+        WHERE s.id = :studId
+        AND s.group.id IN :groupIds
+    """)
+    Optional<Student> findByStudentIdInProfessorGroups(@Param("studId") Long studId,
+                                            @Param("groupIds") List<Long> groupIds);
 }

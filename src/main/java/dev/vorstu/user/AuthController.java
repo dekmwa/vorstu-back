@@ -8,7 +8,6 @@ import dev.vorstu.repositories.ProfessorRepositoryV2;
 import dev.vorstu.repositories.StudentRepositoryV2;
 import dev.vorstu.security.JwtService;
 import dev.vorstu.student.Student;
-import jakarta.transaction.Transactional;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -44,7 +43,6 @@ public class AuthController {
     }
 
     @PostMapping("/sign-up/student")
-    @Transactional
     public JwtAuthenticationResponse signUpStudent(@RequestBody StudentDto dto) {
         if (dto.getGroupId() == null) {
             throw new IllegalArgumentException("Для студента нужен groupId");
@@ -57,7 +55,6 @@ public class AuthController {
     }
 
     @PostMapping("/sign-up/professor")
-    @Transactional
     public JwtAuthenticationResponse signUpProfessor(@RequestBody ProfessorDto dto) {
         AppUser u = createUser(dto, Role.ROLE_PROFESSOR);
         Professor p = new Professor();
@@ -69,7 +66,6 @@ public class AuthController {
     }
 
     @PostMapping("/sign-up/admin")
-    @Transactional
     public JwtAuthenticationResponse signUpAdmin(@RequestBody UserDto dto) {
         AppUser u = createUser(dto, Role.ROLE_ADMIN);
         return new JwtAuthenticationResponse(jwtService.generateToken(u));
@@ -89,7 +85,7 @@ public class AuthController {
         u.setUsername(dto.getUsername());
         u.setEmail(dto.getEmail());
         u.setPassword(passwordEncoder.encode(dto.getPassword()));
-        u.setRole(role);   // роль ставится В КОДЕ, не из dto
+        u.setRole(role); 
         return userRepo.save(u);
     }
 

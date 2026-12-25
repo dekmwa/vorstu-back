@@ -68,25 +68,25 @@ public class ProfessorServiceV2 {
         professorRepository.delete(getById(id));
     }
 
-    public GroupProfessor assignToGroup(Long professorId, Long groupId) {
-        Professor p = getById(professorId);
-        Group g = groupRepository.findById(groupId)
-                .orElseThrow(() -> new IllegalArgumentException("Группа не найдена: " + groupId));
+    // public GroupProfessor assignToGroup(Long professorId, Long groupId) {
+    //     Professor p = getById(professorId);
+    //     Group g = groupRepository.findById(groupId)
+    //             .orElseThrow(() -> new IllegalArgumentException("Группа не найдена: " + groupId));
 
-        if (groupProfessorRepository.existsByGroupIdAndProfessorId(groupId, professorId)) {
-            throw new IllegalArgumentException("Препод уже назначен на эту группу");
-        }
-        return groupProfessorRepository.save(new GroupProfessor(g, p));
-    }
+    //     if (groupProfessorRepository.existsByGroupIdAndProfessorId(groupId, professorId)) {
+    //         throw new IllegalArgumentException("Препод уже назначен на эту группу");
+    //     }
+    //     return groupProfessorRepository.save(new GroupProfessor(g, p));
+    // }
 
-    public void unassignFromGroup(Long professorId, Long groupId) {
-        if (!groupProfessorRepository.existsByGroupIdAndProfessorId(groupId, professorId)) {
-            throw new IllegalArgumentException("Препод не назначен на эту группу");
-        }
-        groupProfessorRepository.deleteByGroupIdAndProfessorId(groupId, professorId);
-    }
+    // public void unassignFromGroup(Long professorId, Long groupId) {
+    //     if (!groupProfessorRepository.existsByGroupIdAndProfessorId(groupId, professorId)) {
+    //         throw new IllegalArgumentException("Препод не назначен на эту группу");
+    //     }
+    //     groupProfessorRepository.deleteByGroupIdAndProfessorId(groupId, professorId);
+    // }
 
-    public List<GroupProfessor> getProfessorGroups(Long professorId) {
-        return groupProfessorRepository.findByProfessorId(professorId);
-    }
+    // public List<GroupProfessor> getProfessorGroups(Long professorId) {
+    //     return groupProfessorRepository.findByProfessorId(professorId);
+    // }
 }
