@@ -10,9 +10,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Set;
@@ -105,6 +107,19 @@ public class StudentServiceV2 {
 
     public Student update(Long id, StudentDto req) {
         Student student = getById(id);
+        student.setFio(req.getFio());
+        student.setPhone(req.getPhone());
+        Group group = groupRepository.findById(req.getGroupId()).orElseThrow(
+                () -> new IllegalArgumentException("Группа не найдена: " + req.getGroupId()));
+        student.setGroup(group);
+        return studentRepository.save(student);
+    }
+
+    public Student updateIfInProfessorGroups(Long id, List<Long> ids, StudentDto req) {
+        Student student = studentRepository.getReferenceById(id);
+        if (!ids.contains(student.getGroup().getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Преподаватель может изменять только студентов из его групп");
+        }
         student.setFio(req.getFio());
         student.setPhone(req.getPhone());
         Group group = groupRepository.findById(req.getGroupId()).orElseThrow(

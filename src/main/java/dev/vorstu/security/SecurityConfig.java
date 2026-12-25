@@ -65,6 +65,7 @@ public class SecurityConfig {
 
                         .requestMatchers("/students/by-professor-groups").hasRole("PROFESSOR")
                         .requestMatchers(HttpMethod.GET, "/students/in-professor-groups/{id}").hasRole("PROFESSOR")
+                        .requestMatchers(HttpMethod.PUT, "/students/if-in-professor-groups/{id}").hasRole("PROFESSOR")
 
                         .requestMatchers("/students/all").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/students/{id}").hasRole("ADMIN")

@@ -4,6 +4,7 @@ import dev.vorstu.dto.StudentDto;
 import dev.vorstu.entity.Student;
 import dev.vorstu.services.StudentServiceV2;
 
+import java.util.List;
 import java.util.Objects;
 
 import org.springframework.data.domain.Page;
@@ -72,6 +73,15 @@ public class StudentControllerV2 {
             @RequestBody StudentDto dto,
             Authentication auth) {
         return studentService.update(id, dto);
+    }
+
+    @PutMapping("if-in-professor-groups/{id}")
+    public Student updateIfInProfessorGroups(@AuthenticationPrincipal Jwt jwt,
+                                            @PathVariable(name = "id") Long id,
+                                            @RequestBody StudentDto dto) {
+        List<Long> ids = jwt.getClaimAsStringList("professor_group_ids")
+                .stream().map(Long::valueOf).toList();
+        return studentService.updateIfInProfessorGroups(id, ids, dto);
     }
 
     @PutMapping("yourself/{id}")
